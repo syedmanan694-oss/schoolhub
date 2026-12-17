@@ -1,0 +1,8 @@
+import { useState } from 'react';
+import { supabase } from '../lib/supabase';
+import { GraduationCap, Lock, Mail } from 'lucide-react';
+export default function Login(){
+ const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ async function submit(e){e.preventDefault();setBusy(true);setError('');const {error}=await supabase.auth.signInWithPassword({email:email.trim(),password});if(error)setError(error.message);setBusy(false);}
+ return <main className="login-wrap"><section className="login-card"><div className="brand-mark"><GraduationCap size={28}/></div><h1>Welcome to SchoolHub</h1><p className="muted">Sign in to your school workspace</p><form onSubmit={submit}><label>Email address</label><div className="input-icon"><Mail size={18}/><input type="email" required autoComplete="username" placeholder="you@school.com" value={email} onChange={e=>setEmail(e.target.value)}/></div><label>Password</label><div className="input-icon"><Lock size={18}/><input type="password" required autoComplete="current-password" placeholder="Enter your password" value={password} onChange={e=>setPassword(e.target.value)}/></div>{error&&<div className="alert">{error}</div>}<button className="primary full" disabled={busy}>{busy?'Signing in…':'Sign in'}</button></form><p className="tiny">Accounts are created by your school administrator.</p></section></main>;
+}
